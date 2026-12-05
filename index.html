@@ -197,6 +197,86 @@
   .confetti { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
   @keyframes fall { to { transform: translate(var(--cx), 110svh) rotate(720deg) } }
 
+  /* tela de entrada */
+  #intro {
+    position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: radial-gradient(ellipse at 50% 60%, rgba(40, 10, 50, .35), rgba(12, 4, 24, .88));
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    cursor: pointer; transition: opacity .9s ease;
+  }
+  #intro.out { opacity: 0; pointer-events: none; }
+  #intro .big { font-weight: 900; font-size: clamp(30px, 9vw, 44px); text-transform: uppercase; letter-spacing: -.01em;
+    -webkit-text-stroke: 6px var(--plum); paint-order: stroke fill; filter: drop-shadow(0 0 14px var(--glow)); animation: pulse 1.6s ease-in-out infinite; }
+  #intro .palm-e { font-size: 54px; animation: pulse 1.6s ease-in-out infinite; }
+  #intro small { font-size: 13px; font-weight: 700; letter-spacing: .2em; color: #ffd6e6; text-transform: uppercase; }
+  @keyframes pulse { 50% { transform: scale(1.06) } }
+  body.pre main > * { opacity: 0; }
+  body.in #logo svg { animation: fadein 2.2s ease .2s both; }
+  body.in #words { animation: fadein 2.8s ease 1.1s both; }
+  body.in #versao { animation: fadein 2s ease 2.2s both; }
+  body.in main > .tag, body.in main > section, body.in main > button, body.in main > p, body.in main > footer { animation: fadein 1.2s ease 2.6s both; }
+  @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
+  #mute {
+    position: fixed; z-index: 40; top: max(14px, env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center; font-size: 20px; cursor: pointer;
+    background: rgba(28, 8, 40, .55); border: 1px solid rgba(255, 190, 215, .35); color: #fff;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  #mute.show { display: flex; }
+
+  #fx-top { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+  /* coco */
+  .coco { position: absolute; font-size: 34px; animation: cocofall 1.5s cubic-bezier(.5, 0, .9, .4) forwards; }
+  @keyframes cocofall {
+    0% { transform: translate(-50%, 0) rotate(0) }
+    55% { transform: translate(-50%, var(--fall)) rotate(200deg) }
+    70% { transform: translate(-20%, calc(var(--fall) - 40px)) rotate(260deg) }
+    85% { transform: translate(10%, var(--fall)) rotate(330deg) }
+    100% { transform: translate(60%, var(--fall)) rotate(420deg); opacity: 0 }
+  }
+  .bonk { position: absolute; font-weight: 900; font-size: 18px; color: #fff; -webkit-text-stroke: 4px var(--plum); paint-order: stroke fill; animation: bonk .9s ease-out forwards; }
+  @keyframes bonk { from { transform: translate(-50%, 0) scale(.6) } to { transform: translate(-50%, -40px) scale(1.1); opacity: 0 } }
+
+  /* caça aos siris */
+  #crab-field {
+    position: relative; width: 100%; height: 230px; border-radius: 26px; overflow: hidden; touch-action: manipulation;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.18) 0 1px, transparent 2px) 0 0 / 14px 14px,
+      linear-gradient(180deg, #7fc6d8 0%, #bfe6ea 14%, var(--sand-0) 22%, var(--sand-1) 75%, var(--sand-2));
+    box-shadow: 0 10px 40px rgba(10,0,20,.45), inset 0 -10px 30px rgba(120,70,30,.3);
+  }
+  .crab {
+    position: absolute; font-size: 34px; line-height: 1; padding: 8px; margin: -8px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    transition: transform .15s ease;
+  }
+  .crab span { display: inline-block; animation: scuttle .28s ease-in-out infinite alternate; }
+  @keyframes scuttle { from { transform: rotate(-8deg) } to { transform: rotate(8deg) } }
+  .crab.gold span { filter: drop-shadow(0 0 8px #ffd463) saturate(1.6) hue-rotate(25deg); }
+  .crab.caught { pointer-events: none; transform: scale(1.6); opacity: 0; transition: transform .25s ease, opacity .25s ease; }
+  .plus { position: absolute; font-weight: 900; font-size: 20px; color: #fff; -webkit-text-stroke: 4px var(--plum); paint-order: stroke fill; pointer-events: none; animation: bonk .8s ease-out forwards; }
+  #crab-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 12px;
+    background: rgba(40, 14, 40, .35); }
+  #crab-overlay.hide { display: none; }
+  #crab-overlay p { font-weight: 800; font-size: 18px; color: #fff; -webkit-text-stroke: 4px var(--plum); paint-order: stroke fill; }
+  #crab-hud { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; font-weight: 700; color: #ffd6e6; }
+  #crab-hud b { color: #fff; font-size: 16px; }
+
+  /* checklist */
+  #check { list-style: none; display: grid; gap: 8px; }
+  #check li { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255, 200, 225, .14); cursor: pointer; user-select: none; -webkit-user-select: none; }
+  #check li .box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid #ff9ac0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #2a0a3c; transition: background .2s; }
+  #check li.done .box { background: linear-gradient(175deg, #ffd463, #ff6d8c); border-color: transparent; }
+  #check li.done .box::after { content: "✓"; font-weight: 900; }
+  #check li .txt { flex: 1; font-size: 15px; font-weight: 600; }
+  #check li.done .txt { text-decoration: line-through; opacity: .6; }
+  #check li .del { flex: none; border: 0; background: none; color: rgba(255,220,235,.55); font-size: 18px; cursor: pointer; padding: 0 4px; }
+  #check-add { display: flex; gap: 8px; margin-top: 10px; }
+  #check-add input { flex: 1; min-width: 0; font: 600 16px "Inter", sans-serif; color: #fff; padding: 11px 12px; border-radius: 12px; background: rgba(28, 8, 40, .55); border: 1px solid rgba(255, 190, 215, .35); outline: none; }
+  #check-add input::placeholder { color: rgba(255, 220, 235, .6); }
+  #check-bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.1); overflow: hidden; margin: 2px 0 12px; }
+  #check-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd463, #ff5a7e); transition: width .4s ease; }
+  #check-status { text-align: center; font-size: 13px; font-weight: 700; color: #ffd6e6; margin-bottom: 10px; }
+
   @media (min-width: 700px) {
     #palm-l { left: 2vw; height: 92svh; }
     #palm-r { right: 3vw; height: 60svh; }
@@ -206,7 +286,15 @@
   }
 </style>
 </head>
-<body>
+<body class="pre">
+  <div id="intro" role="button" tabindex="0" aria-label="Toque pra entrar">
+    <div class="palm-e">🌴</div>
+    <div class="big">Toque pra entrar</div>
+    <small>🔊 liga o som</small>
+  </div>
+  <div id="fx-top" aria-hidden="true"></div>
+  <button id="mute" type="button" aria-label="Som">🔊</button>
+  <audio id="bgm" src="trilha.mp3" loop preload="auto"></audio>
   <div id="scene" aria-hidden="true">
     <div id="sky"></div>
     <div id="stars"></div>
@@ -329,8 +417,30 @@
       </form>
     </section>
 
+    <section class="glass">
+      <div class="eyebrow">Caça aos siris</div>
+      <div id="crab-field">
+        <div id="crab-overlay">
+          <p id="crab-msg">Pega o máximo de siris em 20 segundos!</p>
+          <button id="crab-start" class="btn" type="button">🦀 Começar</button>
+        </div>
+      </div>
+      <div id="crab-hud"><span>Siris: <b id="crab-score">0</b></span><span>⏱ <b id="crab-time">20</b>s</span><span>Recorde: <b id="crab-best">0</b></span></div>
+    </section>
+
+    <section class="glass">
+      <div class="eyebrow">O que levar</div>
+      <div id="check-status">0 de 0 na mala</div>
+      <div id="check-bar"><i></i></div>
+      <ul id="check"></ul>
+      <form id="check-add" autocomplete="off">
+        <input id="check-input" maxlength="40" placeholder="Adicionar item" aria-label="Adicionar item" enterkeyhint="done" />
+        <button class="btn" type="submit">+</button>
+      </form>
+    </section>
+
     <button id="share" class="btn ghost" type="button">📲 Mandar pro grupo</button>
-    <p class="hint">Toca no mar, no céu ou no sol 👀</p>
+    <p class="hint">Toca no mar, no céu, no sol ou no coqueiro — ou chacoalha o celular 🥥</p>
     <footer>Toca na Praia III · Versão Ilhabela</footer>
   </main>
 
@@ -424,8 +534,10 @@
     }
   }
   document.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button, input, form, #sand, a")) return;
+    if (e.target.closest("button, input, form, #sand, #crab-field, #check, #intro, a")) return;
     var x = e.clientX, y = e.clientY;
+    var cp = crownPos();
+    if (Math.abs(x - cp.x) < 90 && Math.abs(y - cp.y) < 80) { dropCoco(x); return; }
     var sun = g("sun").getBoundingClientRect();
     if (x > sun.left && x < sun.right && y > sun.top && y < Math.min(sun.bottom, horizonY())) { sparks(x, y); return; }
     if (y > horizonY()) ripple(x, y);
@@ -456,6 +568,158 @@
       void wave.offsetWidth; wave.classList.add("go");
       setTimeout(function () { nameEl.classList.add("washed"); }, 1000);
     }, writeTime);
+  });
+
+  // ---------- entrada + música ----------
+  var intro = g("intro"), bgm = g("bgm"), mute = g("mute"), entered = false;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  bgm.addEventListener("playing", function () { mute.classList.add("show"); });
+  function fadeVolume(to, ms) {
+    var from = bgm.volume, t0 = performance.now();
+    (function step(t) { var k = Math.min(1, (t - t0) / ms); bgm.volume = Math.min(1, Math.max(0, from + (to - from) * k)); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  function enter() {
+    if (entered) return; entered = true;
+    intro.classList.add("out");
+    document.body.classList.remove("pre"); document.body.classList.add("in");
+    setTimeout(function () { intro.remove(); }, 1000);
+    if (store("tnp-muted") !== "1") {
+      bgm.volume = 0;
+      var pr = bgm.play(); if (pr && pr.catch) pr.catch(function () {});
+      fadeVolume(0.7, 2500);
+    } else { mute.textContent = "🔇"; }
+    // iPhone: permissão do sensor de movimento precisa de um toque
+    if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === "function") {
+      DeviceMotionEvent.requestPermission().then(function (r) { if (r === "granted") listenShake(); }).catch(function () {});
+    } else { listenShake(); }
+  }
+  intro.addEventListener("click", enter);
+  intro.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") enter(); });
+  bgm.addEventListener("error", function () { mute.classList.remove("show"); });
+  mute.addEventListener("click", function () {
+    if (bgm.paused) { bgm.volume = 0; bgm.play().catch(function () {}); fadeVolume(0.7, 800); mute.textContent = "🔊"; store("tnp-muted", "0"); }
+    else { bgm.pause(); mute.textContent = "🔇"; store("tnp-muted", "1"); mute.classList.add("show"); }
+  });
+
+  // ---------- coco: chacoalhar ou tocar no coqueiro ----------
+  var lastShake = 0;
+  function crownPos() {
+    var r = g("palm-l").getBoundingClientRect();
+    return { x: r.left + r.width * 0.511, y: r.top + r.height * 0.2 };
+  }
+  function addTop(node, ms) { g("fx-top").appendChild(node); setTimeout(function () { node.remove(); }, ms); }
+  function dropCoco(x, y) {
+    var c = document.createElement("div");
+    c.className = "coco"; c.textContent = "🥥";
+    var cp = crownPos();
+    x = x == null ? cp.x + (Math.random() * 60 - 30) : x;
+    y = y == null ? cp.y : y;
+    c.style.left = x + "px"; c.style.top = y + "px";
+    c.style.setProperty("--fall", (window.innerHeight * 0.93 - y) + "px");
+    addTop(c, 1600);
+    setTimeout(function () {
+      var b = document.createElement("div");
+      b.className = "bonk"; b.textContent = ["TUM!", "POC!", "BONK!"][Math.floor(Math.random() * 3)];
+      b.style.left = x + "px"; b.style.top = (window.innerHeight * 0.88) + "px";
+      addTop(b, 1000);
+      if (navigator.vibrate) navigator.vibrate(40);
+    }, 820);
+  }
+  function listenShake() {
+    window.addEventListener("devicemotion", function (e) {
+      var a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+      var m = Math.sqrt((a.x || 0) * (a.x || 0) + (a.y || 0) * (a.y || 0) + (a.z || 0) * (a.z || 0));
+      var now = Date.now();
+      if (m > 24 && now - lastShake > 900) { lastShake = now; dropCoco(); if (Math.random() < .5) setTimeout(dropCoco, 250); }
+    });
+  }
+
+  // ---------- caça aos siris ----------
+  var field = g("crab-field"), overlay = g("crab-overlay"), msg = g("crab-msg"), startBtn = g("crab-start");
+  var scoreEl = g("crab-score"), timeEl = g("crab-time"), bestEl = g("crab-best");
+  var best = parseInt(store("tnp-best") || "0", 10) || 0; bestEl.textContent = best;
+  var playing = false, score = 0, crabs = [], raf = 0, spawnT = 0, endAt = 0, lastT = 0;
+  function spawnCrab() {
+    var W = field.clientWidth, H = field.clientHeight;
+    var gold = Math.random() < 0.12;
+    var el2 = document.createElement("div");
+    el2.className = "crab" + (gold ? " gold" : "");
+    el2.innerHTML = "<span>🦀</span>";
+    var fromLeft = Math.random() < 0.5;
+    var c = { el: el2, x: fromLeft ? -40 : W + 10, y: 50 + Math.random() * (H - 100), vx: (fromLeft ? 1 : -1) * (60 + Math.random() * 90) * (gold ? 1.7 : 1), vy: (Math.random() - .5) * 40, pts: gold ? 3 : 1, t: Math.random() * 6 };
+    el2.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (!playing || el2.classList.contains("caught")) return;
+      score += c.pts; scoreEl.textContent = score;
+      el2.classList.add("caught");
+      var pl = document.createElement("div"); pl.className = "plus"; pl.textContent = "+" + c.pts;
+      pl.style.left = (c.x + 20) + "px"; pl.style.top = c.y + "px"; field.appendChild(pl); setTimeout(function () { pl.remove(); }, 800);
+      if (navigator.vibrate) navigator.vibrate(20);
+      setTimeout(function () { el2.remove(); }, 260);
+      crabs = crabs.filter(function (k) { return k !== c; });
+    });
+    field.appendChild(el2); crabs.push(c);
+  }
+  function loop(t) {
+    var dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+    var W = field.clientWidth, H = field.clientHeight;
+    spawnT -= dt;
+    if (spawnT <= 0) { spawnCrab(); spawnT = 0.35 + Math.random() * 0.45; }
+    crabs = crabs.filter(function (c) {
+      c.t += dt; c.x += c.vx * dt; c.y += (c.vy + Math.sin(c.t * 5) * 30) * dt;
+      c.y = Math.max(40, Math.min(H - 44, c.y));
+      c.el.style.transform = "translate(" + c.x + "px," + c.y + "px)";
+      if (c.x < -60 || c.x > W + 30) { c.el.remove(); return false; }
+      return true;
+    });
+    var left = Math.max(0, Math.ceil((endAt - t) / 1000));
+    timeEl.textContent = left;
+    if (t >= endAt) return finish();
+    raf = requestAnimationFrame(loop);
+  }
+  function finish() {
+    playing = false; cancelAnimationFrame(raf);
+    crabs.forEach(function (c) { c.el.remove(); }); crabs = [];
+    var rec = score > best;
+    if (rec) { best = score; store("tnp-best", String(best)); bestEl.textContent = best; }
+    msg.textContent = (rec ? "🏆 Novo recorde: " : "Você pegou ") + score + (score === 1 ? " siri!" : " siris!");
+    startBtn.textContent = "🦀 Jogar de novo";
+    overlay.classList.remove("hide");
+  }
+  startBtn.addEventListener("click", function () {
+    score = 0; scoreEl.textContent = "0"; timeEl.textContent = "20";
+    overlay.classList.add("hide"); playing = true;
+    lastT = performance.now(); endAt = lastT + 20000; spawnT = 0;
+    raf = requestAnimationFrame(loop);
+  });
+
+  // ---------- checklist ----------
+  var DEFAULT = ["Protetor solar", "Roupa de banho", "Chinelo", "Toalha", "Óculos de sol", "Boné ou chapéu", "Repelente", "Carregador", "Documento", "Cartão / dinheiro"];
+  var list;
+  try { list = JSON.parse(store("tnp-check") || "null"); } catch (e) { list = null; }
+  if (!Array.isArray(list)) list = DEFAULT.map(function (t) { return { t: t, d: false }; });
+  var ul = g("check");
+  function save() { store("tnp-check", JSON.stringify(list)); }
+  function render() {
+    ul.innerHTML = "";
+    list.forEach(function (it, i) {
+      var li = document.createElement("li"); if (it.d) li.className = "done";
+      var box = document.createElement("span"); box.className = "box";
+      var tx = document.createElement("span"); tx.className = "txt"; tx.textContent = it.t;
+      var del = document.createElement("button"); del.className = "del"; del.type = "button"; del.setAttribute("aria-label", "Remover"); del.textContent = "×";
+      del.addEventListener("click", function (ev) { ev.stopPropagation(); list.splice(i, 1); save(); render(); });
+      li.addEventListener("click", function () { it.d = !it.d; save(); render(); if (it.d && list.every(function (k) { return k.d; })) { var r = li.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top); } });
+      li.appendChild(box); li.appendChild(tx); li.appendChild(del); ul.appendChild(li);
+    });
+    var done = list.filter(function (k) { return k.d; }).length;
+    g("check-status").textContent = list.length && done === list.length ? "Mala pronta! 🧳✨" : done + " de " + list.length + " na mala";
+    g("check-bar").firstElementChild.style.width = (list.length ? (done / list.length) * 100 : 0) + "%";
+  }
+  render();
+  g("check-add").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = g("check-input").value.trim(); if (!v) return;
+    list.push({ t: v, d: false }); save(); render(); g("check-input").value = "";
   });
 
   // compartilhar
